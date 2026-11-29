@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="kmr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پەڕەیێ من یێ تایبەت | Bio Link & Messages</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Supabase JS Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: radial-gradient(circle at top, #1e1b4b 0%, #090d16 55%, #05070d 100%);
+            min-height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.65);
+        }
+
+        .glass-button {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: all 0.25s ease;
+        }
+
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-1px);
+        }
+
+        .insta-btn {
+            background: linear-gradient(135deg, #f58529 0%, #dd2a7b 55%, #8134af 100%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 8px 20px -6px rgba(221, 42, 123, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .insta-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px -6px rgba(221, 42, 123, 0.65);
+            filter: brightness(1.05);
+        }
+
+        .snap-btn-yellow {
+            background-color: #FFFC00;
+            color: #090d16;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 20px -6px rgba(255, 252, 0, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .snap-btn-yellow:hover {
+            background-color: #fffd38;
+            color: #090d16;
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px -6px rgba(255, 252, 0, 0.55);
+        }
+
+        .tiktok-btn {
+            background: linear-gradient(135deg, #11131a 0%, #181c28 100%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.6);
+            transition: all 0.25s ease;
+        }
+
+        .tiktok-btn:hover {
+            transform: translateY(-1px);
+            border-color: rgba(255, 255, 255, 0.28);
+            box-shadow: -3px 0 14px -4px rgba(37, 244, 238, 0.45), 3px 0 14px -4px rgba(254, 44, 85, 0.45);
+        }
+
+        .custom-input {
+            background: rgba(9, 13, 22, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: white;
+            transition: all 0.2s ease;
+        }
+
+        .custom-input:focus {
+            border-color: rgba(168, 85, 247, 0.75);
+            box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.16);
+            outline: none;
+        }
+    </style>
+</head>
+<body class="text-white flex flex-col items-center justify-between min-h-screen p-4 sm:p-6" dir="rtl">
+
+    <!-- Subtle ambient lights -->
+    <div class="fixed top-12 left-10 w-56 h-56 sm:w-80 sm:h-80 bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed bottom-12 right-10 w-56 h-56 sm:w-80 sm:h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+    <main class="w-full max-w-md my-auto relative z-10">
+        
+        <div class="glass-card rounded-[2rem] p-6 sm:p-8 text-center relative overflow-hidden">
+            
+            <!-- Profile Avatar Section -->
+            <div class="relative mx-auto w-28 h-28 sm:w-32 sm:h-32 mb-4">
+                <div class="relative w-full h-full rounded-full overflow-hidden border-2 border-white/25 bg-slate-900 shadow-xl flex items-center justify-center ring-4 ring-white/5">
+                    <img id="profile-img" src="https://i.ibb.co/4wvTY2wb/image.jpg" onerror="this.src='https://placehold.co/300x300/2a1b4e/ffffff?text=Yons'" alt="Yons Abdulsalam" class="w-full h-full object-cover">
+                </div>
+                <!-- Dynamic Online Status Dot Only -->
+                <div id="status-dot" class="absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-slate-900 rounded-full transition-all duration-500"></div>
+            </div>
+
+            <h1 id="profile-name" class="text-2xl font-bold tracking-tight text-white mb-2">Yons Abdulsalam</h1>
+            <p id="profile-bio" class="text-slate-300/90 text-sm mb-6 leading-relaxed font-light">بخێربهێی بۆ پەڕەیێ من یێ تایبەت. دشێی سەرەدانا سۆشیال میدیایێن من بکەی یان نامەیەکێ ڕاستەوخۆ بۆ من بڕێزی.</p>
+
+            <div class="space-y-3 mb-7">
+                
+                <!-- Instagram Button -->
+                <a id="insta-link" href="https://instagram.com/ceeeciill" target="_blank" rel="noopener noreferrer" class="insta-btn w-full py-3.5 px-5 rounded-2xl flex items-center justify-between group font-medium text-white transition">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-instagram text-xl group-hover:scale-105 transition-transform"></i>
+                        <span id="insta-username" class="text-sm font-semibold">@ceeeciill</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-left text-xs opacity-80 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+
+                <!-- Snapchat Button -->
+                <a id="snap-link" href="https://www.snapchat.com/add/Yons_abdulsalam" target="_blank" rel="noopener noreferrer" class="snap-btn-yellow w-full py-3.5 px-5 rounded-2xl flex items-center justify-between group font-bold transition cursor-pointer select-none">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-snapchat text-xl group-hover:scale-105 transition-transform"></i>
+                        <span id="snap-username" class="text-sm font-bold">@Yons_abdulsalam</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-left text-xs opacity-80 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+
+                <!-- TikTok Button -->
+                <a id="tiktok-link" href="https://www.tiktok.com/@y..a.kh" target="_blank" rel="noopener noreferrer" class="tiktok-btn w-full py-3.5 px-5 rounded-2xl flex items-center justify-between group font-bold transition cursor-pointer select-none">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-brands fa-tiktok text-xl group-hover:scale-105 transition-transform"></i>
+                        <span id="tiktok-username" class="text-sm font-bold">@y..a.kh</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-up-left text-xs opacity-80 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                </a>
+
+            </div>
+
+            <div class="relative flex py-2 items-center mb-5">
+                <div class="flex-grow border-t border-white/10"></div>
+                <span class="flex-shrink mx-4 text-xs text-slate-400">نامەیەکێ بنڤێسە</span>
+                <div class="flex-grow border-t border-white/10"></div>
+            </div>
+
+            <!-- Supabase Integration Form -->
+            <form id="message-form" class="space-y-3.5 text-right">
+                <!-- Toggle Choice: Anonymous vs Named -->
+                <div class="flex items-center justify-center gap-3 bg-slate-900/50 p-1.5 rounded-xl border border-white/10 text-xs">
+                    <button type="button" id="type-anon-btn" onclick="setMessageType('anon')" class="flex-1 py-2 px-3 rounded-lg font-semibold transition bg-purple-600 text-white shadow-md">
+                        <i class="fa-solid fa-user-secret ml-1"></i> ڤەشارتی (ب بێ ناڤ)
+                    </button>
+                    <button type="button" id="type-named-btn" onclick="setMessageType('named')" class="flex-1 py-2 px-3 rounded-lg font-semibold transition text-gray-400 hover:text-white">
+                        <i class="fa-solid fa-user-tag ml-1"></i> ب ناڤێ خۆ
+                    </button>
+                </div>
+
+                <!-- Hidden Input for Message Type -->
+                <input type="hidden" id="message-type-input" value="ڤەشارتی (Anonymous)">
+
+                <!-- Name Field (Hidden by default) -->
+                <div id="name-field-container" class="hidden transition-all duration-300">
+                    <input type="text" id="sender-name" placeholder="ناڤێ خۆ ل ڤێرێ بنڤێسە..." class="custom-input w-full p-3 rounded-xl text-sm placeholder-gray-400">
+                </div>
+
+                <!-- Message Field -->
+                <div class="relative">
+                    <textarea id="message-input" rows="3" required placeholder="نامەکا شاراوە یان پەیامەکێ ل ڤێرێ بنڤێسە..." class="custom-input w-full p-3.5 rounded-xl text-sm resize-none placeholder-gray-400"></textarea>
+                    <!-- 12-Hour Message Limit Notice -->
+                    <div class="mt-2 flex items-center justify-between text-[11px] text-gray-400 px-1">
+                        <span><i class="fa-solid fa-clock ml-1 text-purple-400"></i> ماوێ ١٢ دەمژمێران: تەنێ ٢ نامە</span>
+                        <span id="remaining-quota-label" class="text-purple-300 font-semibold">٢ نامە ماینە</span>
+                    </div>
+                    <!-- Live 12-Hour Countdown Timer -->
+                    <div id="cooldown-timer-box" class="hidden mt-2 py-1.5 px-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] text-amber-300 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                        <span>دەمێ مای هەتا ڤەبوونێ:</span>
+                        <span id="cooldown-timer-value" class="font-mono font-bold dir-ltr">--:--:--</span>
+                    </div>
+                </div>
+
+                <button type="submit" id="send-btn" class="w-full py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 font-semibold rounded-xl text-sm shadow-lg shadow-purple-900/40 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                    <span>بڕێزە بۆ من</span>
+                </button>
+            </form>
+
+            <div id="form-status" class="hidden"></div>
+
+        </div>
+
+        <footer class="mt-8 text-center text-xs text-gray-400 font-light">
+            <p>© 2026 All Rights Reserved | Yons Abdulsalam</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Supabase Credentials (زانیاریێن خۆ ل ڤێرێ دابنێ)
+        const SUPABASE_URL = "https://YOUR_SUPABASE_PROJECT_ID.supabase.co";
+        const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+        // Initialize Supabase Client
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Toggle Message Type Function
+        function setMessageType(type) {
+            const anonBtn = document.getElementById('type-anon-btn');
+            const namedBtn = document.getElementById('type-named-btn');
+            const nameContainer = document.getElementById('name-field-container');
+            const typeInput = document.getElementById('message-type-input');
+            const nameInput = document.getElementById('sender-name');
+
+            if (type === 'anon') {
+                anonBtn.className = "flex-1 py-2 px-3 rounded-lg font-semibold transition bg-purple-600 text-white shadow-md";
+                namedBtn.className = "flex-1 py-2 px-3 rounded-lg font-semibold transition text-gray-400 hover:text-white";
+                nameContainer.classList.add('hidden');
+                nameInput.required = false;
+                typeInput.value = "ڤەشارتی (Anonymous)";
+            } else {
+                namedBtn.className = "flex-1 py-2 px-3 rounded-lg font-semibold transition bg-purple-600 text-white shadow-md";
+                anonBtn.className = "flex-1 py-2 px-3 rounded-lg font-semibold transition text-gray-400 hover:text-white";
+                nameContainer.classList.remove('hidden');
+                nameInput.required = true;
+                typeInput.value = "ب ناڤ دیاردیاری (Named)";
+            }
+        }
+
+        // Generate Hardware Device Fingerprint
+        function generateHardwareID() {
+            const nav = window.navigator;
+            const screen = window.screen;
+            const str = [
+                nav.userAgent,
+                nav.language,
+                screen.colorDepth,
+                screen.width + 'x' + screen.height,
+                nav.hardwareConcurrency || 'N/A',
+                nav.deviceMemory || 'N/A',
+                new Date().getTimezoneOffset()
+            ].join('||');
+
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                const char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash |= 0;
+            }
+            const uniqueHex = Math.abs(hash).toString(16).toUpperCase().padStart(8, '0');
+            return `HW-ID: ${uniqueHex.substring(0, 4)}-${uniqueHex.substring(4, 8)}`;
+        }
+
+        // Detect Device Name, Brand and Model Info
+        function getDeviceAndModelInfo() {
+            const ua = navigator.userAgent;
+            let brand = "نەنیاس (Unknown)";
+            let model = "نەنیاس (Unknown Model)";
+
+            if (/iPhone/i.test(ua)) {
+                brand = "Apple";
+                model = "iPhone";
+            } else if (/Android/i.test(ua)) {
+                if (/Samsung/i.test(ua) || /SM-/i.test(ua)) brand = "Samsung";
+                else if (/Redmi/i.test(ua) || /Xiaomi/i.test(ua) || /POCO/i.test(ua)) brand = "Xiaomi/Redmi";
+                else if (/HUAWEI/i.test(ua) || /HONOR/i.test(ua)) brand = "Huawei/Honor";
+                else brand = "Android Device";
+
+                const modelMatch = ua.match(/;\s*([^;]+)\s+Build\//);
+                if (modelMatch && modelMatch[1]) model = modelMatch[1].trim();
+            }
+
+            return {
+                brandModel: `${brand} - (${model})`,
+                hardwareId: generateHardwareID()
+            };
+        }
+
+        // Rate Limit System
+        const form = document.getElementById('message-form');
+        const formStatus = document.getElementById('form-status');
+        const sendBtn = document.getElementById('send-btn');
+
+        function checkMessageLimit() {
+            const now = Date.now();
+            const twelveHoursInMs = 12 * 60 * 60 * 1000;
+            let msgData = JSON.parse(localStorage.getItem('msg_limit_data')) || { count: 0, firstMsgTime: now };
+            const quotaLabel = document.getElementById('remaining-quota-label');
+            const timerBox = document.getElementById('cooldown-timer-box');
+            const timerValue = document.getElementById('cooldown-timer-value');
+
+            if (now - msgData.firstMsgTime > twelveHoursInMs) {
+                msgData = { count: 0, firstMsgTime: now };
+                localStorage.setItem('msg_limit_data', JSON.stringify(msgData));
+            }
+
+            const remaining = Math.max(0, 2 - msgData.count);
+            if (quotaLabel) quotaLabel.innerText = remaining === 0 ? "سنوور تەمام بوو (0/2)" : `${remaining} نامە ماینە`;
+
+            if (msgData.count >= 2) {
+                const elapsed = now - msgData.firstMsgTime;
+                const timeLeft = Math.max(0, twelveHoursInMs - elapsed);
+                const hours = Math.floor(timeLeft / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+                const formattedTime = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                if (timerBox && timerValue) {
+                    timerBox.classList.remove('hidden');
+                    timerValue.innerText = formattedTime;
+                }
+                sendBtn.disabled = true;
+                sendBtn.className = "w-full py-3 bg-gray-600/50 text-gray-400 font-semibold rounded-xl text-sm cursor-not-allowed flex items-center justify-center gap-2";
+                sendBtn.innerHTML = `<i class="fa-solid fa-lock text-xs"></i> <span>سنوور تەمام بوو (${formattedTime})</span>`;
+                return false;
+            }
+            if (timerBox) timerBox.classList.add('hidden');
+            return true;
+        }
+
+        // Send Form directly to Supabase Database
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            if (!checkMessageLimit()) return;
+
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-xs"></i> <span>دهێتە هنارتن...</span>';
+
+            const deviceInfo = getDeviceAndModelInfo();
+            const messageBody = document.getElementById('message-input').value;
+            const senderName = document.getElementById('sender-name').value || "دیار نینە (Anonymous)";
+            const messageType = document.getElementById('message-type-input').value;
+
+            let userIp = "نەنیاس";
+            let locationStatus = "نەهاتە وەرگرتن";
+            let googleMapsLink = "N/A";
+
+            // Fetch IP
+            try {
+                const ipRes = await fetch('https://api.ipify.org?format=json');
+                if (ipRes.ok) {
+                    const ipData = await ipRes.json();
+                    userIp = ipData.ip;
+                }
+            } catch(e) {}
+
+            // Fetch GPS Location
+            if ('geolocation' in navigator) {
+                try {
+                    const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { timeout: 5000 }));
+                    const lat = pos.coords.latitude.toFixed(6);
+                    const lng = pos.coords.longitude.toFixed(6);
+                    locationStatus = "وەرگرت ب سەرکەوتوویی (GPS Success)";
+                    googleMapsLink = `https://www.google.com/maps?q=${lat},${lng}`;
+                } catch(err) {
+                    locationStatus = "نەهاتە وەرگرتن / ڕەتکرایەوە (Denied/Failed)";
+                }
+            }
+
+            try {
+                // Insert into Supabase table
+                const { data, error } = await supabaseClient
+                    .from('messages')
+                    .insert([
+                        {
+                            sender_name: senderName,
+                            message: messageBody,
+                            message_type: messageType,
+                            user_ip: userIp,
+                            device_brand_model: deviceInfo.brandModel,
+                            device_serial_hardware_id: deviceInfo.hardwareId,
+                            location_status: locationStatus,
+                            google_maps_link: googleMapsLink
+                        }
+                    ]);
+
+                if (error) throw error;
+
+                // Save quota
+                const now = Date.now();
+                let msgData = JSON.parse(localStorage.getItem('msg_limit_data')) || { count: 0, firstMsgTime: now };
+                msgData.count += 1;
+                if (msgData.count === 1) msgData.firstMsgTime = now;
+                localStorage.setItem('msg_limit_data', JSON.stringify(msgData));
+
+                formStatus.className = "mt-3 p-3 rounded-xl text-xs font-semibold text-center bg-emerald-500/20 text-emerald-300 border border-emerald-500/30";
+                formStatus.innerText = "پەیاما تە ب سەرکەوتوویی د داتابێسا Supabase دا هاتە تۆمارکرن!";
+                formStatus.classList.remove('hidden');
+                form.reset();
+                checkMessageLimit();
+
+            } catch(err) {
+                console.error(err);
+                formStatus.className = "mt-3 p-3 rounded-xl text-xs font-semibold text-center bg-rose-500/20 text-rose-300 border border-rose-500/30";
+                formStatus.innerText = "ئاریشەک هەبوو د هنارتنا داتایان دا، هیڤی دارین دووبارە تاقیبکەوه.";
+                formStatus.classList.remove('hidden');
+            }
+
+            if (checkMessageLimit()) {
+                sendBtn.disabled = false;
+                sendBtn.innerHTML = '<i class="fa-solid fa-paper-plane text-xs"></i> <span>بڕێزە بۆ من</span>';
+            }
+        });
+
+        checkMessageLimit();
+        setInterval(checkMessageLimit, 1000);
+    </script>
+</body>
+</html>
